@@ -1,0 +1,207 @@
+/* ========== CSS Reset & Theme ========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0f0f12;
+  --card: #181a20;
+  --muted: #9aa4b2;
+  --text: #e8ecf1;
+  --accent: #72e5a2;
+  --accent-2: #7ab6ff;
+  --accent-3: #f6b06b;
+  --border: #252933;
+  --chip: #202531;
+  --chip-border: #2a3140;
+  --btn: #7f5af0;
+  --btn-hover: #6a46d7;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius: 22px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --muted: #5c6470;
+    --text: #0e1116;
+    --border: #e8ecf1;
+    --chip: #f2f5fb;
+    --chip-border: #e6ebf3;
+    --shadow: 0 10px 25px rgba(0,0,0,.08);
+  }
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(1200px 800px at 20% -10%, #1a1f2b 0%, transparent 50%),
+              radial-gradient(1000px 600px at 120% 10%, #1c2030 0%, transparent 45%),
+              var(--bg);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* ========== Card Layout ========== */
+.profile {
+  width: min(980px, 92vw);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 0;
+}
+
+@media (max-width: 820px) {
+  .profile {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Left preview (image) */
+.profile_preview {
+  position: relative;
+  background: linear-gradient(180deg, #1e2431, #141823);
+  padding: 18px;
+  display: grid;
+  place-items: center;
+}
+
+.profile_preview img {
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+}
+
+/* Right side content */
+.profile_right {
+  padding: 28px;
+}
+
+.profile_content {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.profile_content h2 {
+  font-size: clamp(22px, 2.8vw, 32px);
+  line-height: 1.1;
+  margin: 0 0 16px;
+  letter-spacing: 0.3px;
+}
+
+/* ========== Skills ========== */
+/* Support both correct and misspelled classes */
+.profile_skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 2px 0 16px;
+}
+
+/* Base chip (works for both .profile_skill and .prifile_skill) */
+.profile_skill,
+.prifile_skill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--chip), transparent),
+              var(--chip);
+  border: 1px solid var(--chip-border);
+  letter-spacing: .2px;
+  user-select: none;
+  transform: translateZ(0);
+}
+
+/* Language-specific accents (robust to typos via contains selectors) */
+[class*="Python"] {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent), transparent 70%);
+}
+
+[class*="Java"] {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent-3), transparent 70%);
+}
+
+/* C++ needs escaping if you use the exact modifier class; this also matches contains. */
+[class*="C++"],
+.profile_skill--C\+\+ {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent-2), transparent 70%);
+}
+
+/* ========== Description ========== */
+.profile_description {
+  margin: 12px 0 22px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ========== Footer & Button ========== */
+.profile_footer {
+  display: flex;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: var(--btn);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .15s ease, background .15s ease;
+  box-shadow: 0 8px 20px rgba(127, 90, 240, .35);
+}
+
+.btn:hover {
+  background: var(--btn-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(127, 90, 240, .45);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(127, 90, 240, .35);
+}
+
+/* Variant if you ever add .btn--primary specifically */
+.btn--primary {}
+
+/* ========== Small polish ========== */
+.profile_content h2 + .profile_skills {
+  margin-top: 8px;
+}
+
+.profile_preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(400px 220px at 70% -20%, rgba(124, 77, 255, .18), transparent 60%),
+              radial-gradient(300px 200px at 10% 120%, rgba(88, 199, 250, .14), transparent 60%);
+}
+
